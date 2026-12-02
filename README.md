@@ -26,6 +26,10 @@
 ## Автор
 Студент группы Б1123-38.03.05ба(1), Александр Быков.
 
+## ПЗ № 4 — архитектура приложения
+
+[Архитектура Business Metrics Analyzer](docs/architecture/README.md)
+
 ## ПЗ № 5 — база данных
 
 Общие материалы команды Михаила, Саши и Ильи. Презентация и текст выступления подготовлены для Михаила Логинова. [Схема и ER-диаграмма](docs/database/schema.md), [протокол 22 тестов](docs/database/test_results.txt), [результаты запросов](docs/database/query_results.json), [презентация с заметками](docs/database/pz05_presentation.pptx), [полный текст выступления](docs/database/speaker_notes.md), [контрольные вопросы](docs/database/control_questions.md).
