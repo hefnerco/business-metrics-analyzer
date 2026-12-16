@@ -1,5 +1,4 @@
-from typing import Annotated
-from fastapi import Body,FastAPI,Request
+from fastapi import FastAPI,Request
 from fastapi.responses import JSONResponse,Response
 from src.domain.exceptions import *
 from src.schemas.sale import SaleCreate,SaleUpdate,SaleRead
@@ -20,10 +19,6 @@ async def domain_error(request:Request,exc:DomainError):
 def create_sale(data:SaleCreate): return SaleService(UnitOfWork()).create(data)
 @app.get('/sales',response_model=list[SaleRead])
 def list_sales(month:str): return SaleService(UnitOfWork()).list_by_month(month)
-@app.post("/sales/import/{month}")
-def import_sales(month: str, rows: Annotated[list[SaleCreate], Body(min_length=1)]):
-    return SaleService(UnitOfWork()).import_month(month, rows)
-
 @app.get('/sales/{id}',response_model=SaleRead)
 def get_sale(id:int): return SaleService(UnitOfWork()).get(id)
 @app.put('/sales/{id}',response_model=SaleRead)

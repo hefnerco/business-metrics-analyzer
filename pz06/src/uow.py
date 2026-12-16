@@ -3,7 +3,6 @@ from src.database import SessionLocal
 from src.models import User
 from src.repositories.base import SqlRepository
 from src.repositories.sale import SqlSaleRepository
-from src.repositories.sales_import import SalesImportRepository
 from src.repositories.product import SqlProductRepository
 from src.repositories.kpi import SqlKpiRepository
 from src.domain.exceptions import ConflictError
@@ -12,7 +11,6 @@ class UnitOfWork:
     def __enter__(self):
         self.session=self.session_factory()
         self.sales=SqlSaleRepository(self.session)
-        self.sales_imports = SalesImportRepository(self.session)
         self.products=SqlProductRepository(self.session)
         self.kpi=SqlKpiRepository(self.session)
         self.managers=SqlRepository(self.session,User)

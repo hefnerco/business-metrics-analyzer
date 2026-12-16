@@ -12,4 +12,4 @@ with tempfile.TemporaryDirectory() as d:
  cmd('upgrade','head'); assert 'description' in cols(); print('upgrade head: description восстановлено')
  cmd('check'); cmd('downgrade','base')
  with closing(sqlite3.connect(p)) as c: assert c.execute("select name from sqlite_master where type='table' and name != 'alembic_version'").fetchall()==[]
- print('downgrade base: все таблицы удалены')
+ print('downgrade base: все 6 таблиц удалены')
