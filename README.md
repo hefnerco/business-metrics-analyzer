@@ -49,3 +49,7 @@ python -m pytest -v
 В VS Code откройте корневую папку и выберите Python из .venv. Пакеты requirements-db.lock.txt относятся к БД; старые зависимости консольного main.py сохранены в requirements.txt. Для запуска прежнего main.py также установите его зависимости.
 
 Для повторного наполнения: `python scripts/reset_db.py --yes`, затем seed_data.py. Очистка удаляет учебные записи, сохраняя схему и ревизию. Полный `alembic downgrade base` удаляет таблицы и данные. Файлы БД и .env исключены из Git. PostgreSQL задаётся DATABASE_URL и требует отдельного драйвера; фактическая проверка выполнена на SQLite.
+
+## ПЗ № 6. Разработка бизнес-логики
+
+[Вариант А и запуск](pz06/README.md) · [Презентация](pz06/docs/services/PZ06_team.pptx) · [Отчёт pytest](pz06/docs/services/test_results.txt)
