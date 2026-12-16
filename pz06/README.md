@@ -1,40 +1,32 @@
-# ПЗ № 6. Общая часть и вариант А
+# ПЗ № 6. Вариант А
 
-Общая реализация и модуль Celery собраны из двух архивов Ильи. У Ильи и Александра один вариант А. Михаил использует FastAPI BackgroundTasks в своём репозитории.
+Мы с Ильёй делали вариант с Celery и Redis. Я использовал общую реализацию из его репозитория и добавил импорт продаж за месяц. Если отправить тот же набор ещё раз, новые продажи не появятся. Если изменить набор за уже импортированный месяц, API вернёт 409.
 
-Работайте из папки pz06. Здесь отдельная учебная база ПЗ № 6. Не подключайте к ней файл БД или окружение из ПЗ № 5.
+## Запуск
 
-## Запуск с Redis
+Выполните эти команды из папки `pz06` при запущенном Docker.
 
-При запущенном Docker выполните из pz06
-
-~~~sh
+```sh
 docker compose -f compose.variant_a.yaml up --build -d
 docker compose -f compose.variant_a.yaml exec api python -m scripts.seed_data
 docker compose -f compose.variant_a.yaml exec api python -m scripts.demo_variant_a
-~~~
+```
 
-Заполняйте только пустую базу один раз. В [Swagger](http://127.0.0.1:8000/docs) отправьте POST /kpi/recalculate/2026-01, затем GET /tasks/{task_id} с полученным идентификатором. Для остановки выполните docker compose -f compose.variant_a.yaml down.
+Команда `seed_data` нужна один раз для пустой базы. У ПЗ № 6 своя база в каталоге `pz06` или в томе Docker.
 
-## Локальная проверка без Redis
+В [Swagger](http://127.0.0.1:8000/docs) можно добавить продажу через `POST /sales`, запустить пересчёт через `POST /kpi/recalculate/2026-01` и посмотреть результат через `GET /tasks/{task_id}`. Для остановки выполните `docker compose -f compose.variant_a.yaml down`.
 
-В отдельном окружении Python 3.12 выполните
+## Проверка
 
-~~~sh
-python -m pip install -r requirements-variant-a.txt
-python -m pytest -q --cov=src --cov-report=term-missing
-python -m scripts.check_worker_memory
-python -m scripts.benchmark_async
-~~~
+Для тестов без Docker подойдёт отдельное окружение Python 3.12.
 
-[Отчёт pytest](docs/services/test_results.txt) · [Два пересчёта в памяти](docs/services/worker_run.txt) · [Замер I/O](docs/services/benchmark.txt)
+```sh
+python -m pip install -r requirements.txt
+python -m pytest --cov=src --cov-report=term-missing
+```
 
-FastAPI и отдельный worker проверены с Redis 7.4.8. Две задачи завершились со статусом SUCCESS. [Результаты проверки](docs/services/redis_check.md).
+Я дважды запустил пересчёт через Redis 7.4.8. Обе задачи вернули `SUCCESS`. [Проверка с Redis](docs/services/redis_check.md) · [Отчёт pytest](docs/services/test_results.txt)
 
-## Общая часть
+[Фоновые задачи](docs/services/background_tasks.md) · [Клиент курсов валют](docs/services/rate_client.md) · [Замер времени запросов](docs/services/async_vs_sync.md)
 
-FastAPI передаёт валидированные поля в сервис. Unit of Work открывает сессию для репозиториев и фиксирует или откатывает изменения. Через /sales, /products и /kpi доступны создание, чтение, изменение и удаление. POST /kpi/calculate/2026-01 обновляет четыре показателя по паре из месяца и имени метрики. GET /rates запускает конкурентную загрузку трёх курсов. POST /sales/import/{month} принимает массив продаж. Повтор той же пачки за месяц возвращает прежний результат. Другая пачка за уже импортированный месяц получает 409. Пачка и её запись в журнале сохраняются одной транзакцией.
-
-[Курсы валют](docs/services/rate_client.md) · [Конкурентные запросы](docs/services/async_vs_sync.md) · [Фоновые задачи](docs/services/background_tasks.md) · [Локальный запуск с Redis](README_VARIANT_A.md)
-
-[Слайды с заметками](docs/services/PZ06_team.pptx) · [Текст выступления](docs/services/team_notes.md) · [Контрольные вопросы](docs/services/control_questions.md)
+[Командная презентация](docs/services/PZ06_team.pptx) · [Текст для защиты](docs/services/team_notes.md) · [Контрольные вопросы](docs/services/control_questions.md)

@@ -6,7 +6,6 @@ from src.schemas.sale import SaleCreate,SaleUpdate,SaleRead
 from src.schemas.product import ProductCreate,ProductRead
 from src.schemas.kpi import KpiCreate,KpiRead
 from src.services.sale_service import SaleService
-from src.services.sales_import_service import SalesImportService
 from src.services.product_service import ProductService
 from src.services.manager_service import ManagerService
 from src.services.kpi_service import KpiService
@@ -23,7 +22,7 @@ def create_sale(data:SaleCreate): return SaleService(UnitOfWork()).create(data)
 def list_sales(month:str): return SaleService(UnitOfWork()).list_by_month(month)
 @app.post("/sales/import/{month}")
 def import_sales(month: str, rows: Annotated[list[SaleCreate], Body(min_length=1)]):
-    return SalesImportService(UnitOfWork()).import_month(month, rows)
+    return SaleService(UnitOfWork()).import_month(month, rows)
 
 @app.get('/sales/{id}',response_model=SaleRead)
 def get_sale(id:int): return SaleService(UnitOfWork()).get(id)

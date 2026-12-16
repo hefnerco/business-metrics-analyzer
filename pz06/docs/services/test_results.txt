@@ -12,7 +12,7 @@ Name                                         Stmts   Miss  Cover   Missing
 --------------------------------------------------------------------------
 src\__init__.py                                  0      0   100%
 src\api\__init__.py                              0      0   100%
-src\api\main.py                                 60      0   100%
+src\api\main.py                                 59      0   100%
 src\api\main_variant_a.py                        3      0   100%
 src\api\variant_a.py                            19      2    89%   17-18
 src\database.py                                 17      0   100%
@@ -45,12 +45,11 @@ src\services\__init__.py                         0      0   100%
 src\services\kpi_service.py                     38      0   100%
 src\services\manager_service.py                  9      1    89%   9
 src\services\product_service.py                 26      0   100%
-src\services\sale_service.py                    36      0   100%
-src\services\sales_import_service.py            26      1    96%   14
+src\services\sale_service.py                    57      1    98%   32
 src\uow.py                                      29      2    93%   24-25
 src\worker\__init__.py                           0      0   100%
 src\worker\celery_app.py                         4      0   100%
 src\worker\tasks.py                             10      0   100%
 --------------------------------------------------------------------------
-TOTAL                                          544     11    98%
-34 passed, 1 warning in 2.81s
+TOTAL                                          538     11    98%
+34 passed, 1 warning in 2.86s
